@@ -68,7 +68,7 @@ Let's create a vanilla Web Component for the home view. Note the dash in tag nam
 
 And then, tell the router to render `<home-view>` component for the root URL using `setRoutes` method:
 
-```sh
+```js
 router.setRoutes([
   {path: '/', component: 'home-view'},
 ]);
@@ -107,7 +107,7 @@ The component can look like this. Note we **must** start tag name with the lette
 
 The updated config should now include two route objects:
 
-```sh
+```js
 router.setRoutes([
   {path: '/', component: 'home-view'},
   {path: '(.*)', component: 'not-found-view'}
@@ -116,7 +116,7 @@ router.setRoutes([
 
 Note that you can also use `getRoutes` method and append the route like this:
 
-```sh
+```js
 router.setRoutes([
   ...router.getRoutes(),
   {path: '(.*)', component: 'not-found-view'}
@@ -129,7 +129,7 @@ Let's add one more route to the app. This time we will update the router config 
 component for any URL that starts with `/user/`, and has a user id as a parameter (e.g. `/users/1`). To define route
 parameters, we use the [express-like syntax](https://github.com/pillarjs/path-to-regexp#parameters):
 
-```sh
+```js
 router.setRoutes([
   {path: '/user/:id', component: 'user-profile-view'}
 ]);
@@ -146,7 +146,7 @@ Sometimes we need to unconditionally redirect the user, so that when a page chan
 would still work.Vaadin Router supports this via `redirect` property on the route object. The valid values are path
 string in the same format, as used for the path property:
 
-```sh
+```js
 router.setRoutes([
   {path: '/team', redirect: '/company/team'}
 ]);
@@ -163,7 +163,7 @@ the rules are defined, from top to bottom, determines the matching route. The fi
 Always place any exactly matching route objects at the **top** of the list, and the wildcard route, if any, should come
 after them. Otherwise, in the example below the `<x-user-profile>` component will be rendered for the `/users` URL:
 
-```sh
+```js
 router.setRoutes([
   {path: '/users', component: 'x-user-list'},
   {path: '/:user', component: 'x-user-profile'}
