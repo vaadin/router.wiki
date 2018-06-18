@@ -2,11 +2,11 @@
 
 This guide describes how to configure route transition rules using Vaadin Router.
 The code examples here assume you already have an HTML page with the Router added to it.
-See [Simple App](https://github.com/vaadin/vaadin-router/wiki/Simple-App) for the setup instructions.
+See also [Simple App](https://github.com/vaadin/vaadin-router/wiki/Simple-App) tutorial for the setup instructions.
 
 ## 1. Child Routes
 
-The common pattern for modern web apps is to have a couple of routes for CRUD operations on the certain entities
+The common pattern for modern web apps is to have a couple of routes for CRUD operations on the entities
 (articles, users etc), where each route usually consists of the following fragments:
 
 - `/user` - the URL fragment describing the entity type
@@ -39,9 +39,9 @@ router.setRoutes([
 ]);
 ```
 
-This structure does not affect the way how Vaadin Router loads and renders the components. You could achieve same
-results using the flat route config structure, and copy-pasting `/user` string more and more. But you probably will
-find the structure created using Child Routes easier to understand, maintain and refactor.
+You could achieve same results using the flat route config structure, and copying `/user` string more and more.
+This structure does not affect the way how Vaadin Router loads and renders the components, but is intended to
+make router config easier to understand, maintain and refactor.
 
 ## 2. Lifecycle Callbacks
 
@@ -50,7 +50,7 @@ data to display on the page using AJAX request, or to ensure changes are saved b
 
 The common pattern for this kind of operations is to expose so-called Lifecycle Callbacks, or the functions
 invoked under certain conditions. Vaadin Router is meant to be used with the Web Components, which
-are defined using ES2015 classes, and the callbacks in our case are methods added to the custom element
+are typically defined using ES2015 classes, and the callbacks in that case are methods added to the custom element
 [class definition](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-element-definition).
 
 Here is how you can add the callback to be invoked by the Vaadin Router before and after entering the page:
@@ -84,11 +84,11 @@ giving you a full flexibility in reacting to the route changes dynamically.
 
 At this point, you might want to ask: why do we ever need these callbacks? Aren't the native Custom Elements
 callbacks, especially `connectedCallback` and `disconnectedCallback`, able to achieve the similar results in
-most of the use cases? Shouldn't we just #UseThePlatform here?
+most of the use cases? Shouldn't we just _#UseThePlatform_?
 
 That is a valid question, and you can still use native callbacks. But relying on the adding (or removal)
-of the particular DOM elements might not be always the best option. While Vaadin Router does modify the outlet
-content, its own set of callbacks gives you much more, as illustrated by the sections below.
+of the particular DOM elements might not be always the best option. Vaadin Router lifecycle callbacks
+give you much more, as illustrated by the sections below.
 
 ## 3. Prevent Navigation
 
@@ -97,18 +97,21 @@ Vaadin Router supports it on the component level via `onBeforeLeave` and `onBefo
 
 ```js
 class UserEdit extends HTMLElement {
+
   onBeforeLeave(context) {
     if (!this.isSaved) {
       return context.cancel();
     }
   }
+
   // ... other properties, methods etc.
 }
+
 customElements.define('x-user-edit', UserEdit);
 ```
 
-Note that all lifecycle callbacks have `this` reference pointing to the component instance, so `onBeforeLeave`
-here has full access to the properties and the DOM of the rendered Web Component.
+Note that all lifecycle callbacks have `this` reference pointing to the component instance, so `onBeforeLeave` has
+access to the properties and the DOM of the rendered Web Component.
 
 Fore more information, see [Lifecycle Callbacks](https://vaadin.github.io/vaadin-router/vaadin-router/demo/#vaadin-router-lifecycle-callbacks-demos)
 section in the Vaadin Router live demos.
@@ -116,17 +119,21 @@ section in the Vaadin Router live demos.
 ## 4. Dynamic Redirects
 
 The ability to redirect user dynamically, based on the conditions evaluated at the run time, is supported by
-the Router via `onBeforeEnter` callback via special return result available from the `context` object:
+the Vaadin Router via `onBeforeEnter` callback using special return result available from the `context` object,
+which is always passed to the callback when it gets called:
 
 ```js
 class UserEdit extends HTMLElement {
+
   onBeforeEnter(context) {
     if (!this.isAuthorized) {
       return context.redirect('/login');
     }
   }
+
   // ... other properties, methods etc.
 }
+
 customElements.define('x-user-edit', UserEdit);
 ```
 
