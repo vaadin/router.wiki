@@ -58,9 +58,9 @@ Here is how you can add the callback to be invoked by the Vaadin Router before a
 ```js
 class UserEdit extends HTMLElement {
 
-  onBeforeEnter(context) {
+  onBeforeEnter(location) {
     return new Promise((resolve, reject) => {
-      const params = context.route.params;
+      const params = location.params;
       fetch(`/api/users/${params.id}`).then((response) => {
         // ... do something with the response
         console.info('Starting render: ' + performance.now());
@@ -69,7 +69,7 @@ class UserEdit extends HTMLElement {
     });
   }
 
-  onAfterEnter(context) {
+  onAfterEnter(location) {
     console.info('Render completed: ' + performance.now());
   }
 
@@ -98,9 +98,9 @@ Vaadin Router supports it on the component level via `onBeforeLeave` and `onBefo
 ```js
 class UserEdit extends HTMLElement {
 
-  onBeforeLeave(context) {
+  onBeforeLeave(location, commands) {
     if (!this.isSaved) {
-      return context.cancel();
+      return commands.prevent();
     }
   }
 
@@ -125,9 +125,9 @@ which is always passed to the callback when it gets called:
 ```js
 class UserEdit extends HTMLElement {
 
-  onBeforeEnter(context) {
+  onBeforeEnter(location, commands) {
     if (!this.isAuthorized) {
-      return context.redirect('/login');
+      return commands.redirect('/login');
     }
   }
 

@@ -14,7 +14,7 @@ First let's create an `index.html` file, add some markup and include scripts.
   <base href="/">
 
   <!-- Include the transpiled UMD bundle for the Vaadin.Router to work in any browser -->
-  <script src="./node_modules/@vaadin/router/dist/umd/vaadin-router.js"></script>
+  <script src="./node_modules/@vaadin/router/dist/vaadin-router.umd.min.js"></script>
 
   <nav>
     <!-- By default, Vaadin.Router will intercept anchor clicks and dispatch navigation events -->
