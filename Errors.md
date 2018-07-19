@@ -1,3 +1,5 @@
+> This page is work in progress. It does not describe the actual state of the product as of now.
+
 When Vaadin.Router is minified for production, it logs a bare minimum of error details should an error happen. This is done to keep the production bundle size small by not shipping all the error checking and diagnostic code to your end users. They probably do not need it anyway. A minified version of Vaadin.Router would only log an error code from the list below.
 
 And during development (when Vaadin.Router is not minified) the full diagnostic info is logged straight to the browser console.
