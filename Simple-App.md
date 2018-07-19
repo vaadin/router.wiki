@@ -13,18 +13,20 @@ First let's create an `index.html` file, add some markup and include scripts.
 ```html
   <base href="/">
 
-  <!-- Include the transpiled UMD bundle for the Vaadin.Router to work in any browser -->
-  <script src="./node_modules/@vaadin/router/dist/vaadin-router.umd.min.js"></script>
+  <!-- Include the Vaadin.Router library.
+       Browsers automatically pick the best of the two options below. -->
+  <script nomodule src="https://unpkg.com/@vaadin/router/dist/vaadin-router.umd.js"></script>
+  <script type="module" src="https://unpkg.com/@vaadin/router"></script>
 
   <nav>
-    <!-- By default, Vaadin.Router will intercept anchor clicks and dispatch navigation events -->
+    <!-- By default Vaadin.Router intercepts all anchor clicks and
+         uses them for in-app navigation -->
     <a href="/">Home</a>
     <a href="/about">About</a>
   </nav>
 
-  <main>
-    <!-- The "outlet" is a target for Vaadin.Router to render the content into -->
-    <div id="outlet"></div>
+  <main id="outlet">
+    <!-- Here Vaadin.Router inserts the current page content -->
   </main>
 
   <script src="app.js"></script>
@@ -98,7 +100,7 @@ The component can look like this. Note we **must** start tag name with the lette
     connectedCallback() {
       this.innerHTML = `
         <h1>Page not found</h1>
-        The pathname was: ${this.route.pathname}
+        The pathname was: ${this.location.pathname}
       `;
     }
   }
@@ -136,7 +138,7 @@ router.setRoutes([
 ```
 
 There is a named `id` parameter in the URL. When the router renders the component, it adds the values for all of the
-route params to the `params` property of the `route` object, so we can access them the same way, as we did for the
+route params to the `params` property of the `location` object, so we can access them the same way, as we did for the
 `pathname` in the above example. This property is configured before component gets added to the DOM, so you can always
 be sure it is available by the time `connectedCallback` gets invoked.
 
